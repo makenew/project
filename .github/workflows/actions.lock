@@ -12,6 +12,13 @@ workflows:
         - 'jdx/mise-action@v5'
         - 'stefanzweifel/git-auto-commit-action@v7'
     '.github/workflows/release.yml': []
+    '.github/workflows/semantic-release.yml':
+        - 'actions/checkout@v7'
+        - 'cycjimmy/semantic-release-action@v8'
+    '.github/workflows/version.yml':
+        - 'actions/checkout@v7'
+        - 'crazy-max/ghaction-import-gpg@v7'
+        - 'jdx/mise-action@v5'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
@@ -23,6 +30,11 @@ dependencies:
         commit: 'sha1-a5df6135843fedd691afbe38f541d68ee155b7fb'
         owner_id: 1951866
         repo_id: 260488959
+    'cycjimmy/semantic-release-action@v8':
+        ref: 'v8'
+        commit: 'sha1-ad51787758d9654d5a75150a89a6fa9b3ccef95e'
+        owner_id: 19383787
+        repo_id: 215775505
     'jdx/mise-action@v5':
         ref: 'v5'
         commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'

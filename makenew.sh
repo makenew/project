@@ -18,7 +18,8 @@ check_env () {
   [[ -z $status ]] || fail 'Commit or stash your changes first.'
   git remote get-url origin >/dev/null || fail 'Expected an origin remote.'
   git ls-files --error-unmatch makenew.sh .gitattributes README.md LICENSE.txt \
-    .github/workflows/format.yml .github/workflows/actions.lock >/dev/null
+    .github/workflows/format.yml .github/workflows/semantic-release.yml \
+    .github/workflows/actions.lock .releaserc.json >/dev/null
   markers=$(sed -En 's/^<!-- makenew:(start|end) -->[[:space:]]*$/\1/p' README.md)
   [[ $markers == $'start\nend' ]] || fail 'Expected one pair of makenew markers in README.md.'
   for file in README.md LICENSE.txt; do
@@ -49,6 +50,16 @@ escape () {
   printf '%s\n' "$1" | sed 's/[\\&|]/\\&/g'
 }
 
+remove_workflow () {
+  local workflow=".github/workflows/$1.yml"
+  mise --no-config exec yq@4.55.1 -- yq -i -I 4 "
+    del(.workflows[\"$workflow\"]) |
+    ([.workflows[][]] | unique) as \$refs |
+    .dependencies |= pick(\$refs)
+  " .github/workflows/actions.lock
+  git rm "$workflow"
+}
+
 makenew () {
   read -r -p '> Project title (My Project): ' mk_title
   read -r -p '> Project description: ' mk_description
@@ -56,25 +67,31 @@ makenew () {
   read -r -p '> GitHub user or organization name (my-user): ' mk_user
   read -r -p '> GitHub repository name (my-project): ' mk_repo
   read -r -p '> Enable automatic formatting on pull requests? [y/N] ' mk_format
+  read -r -p '> Enable automatic versioning with semantic-release? [y/N] ' mk_semantic
 
   [[ -n $mk_title && -n $mk_description && -n $mk_author ]] || fail 'Title, description, and author are required.'
   [[ $mk_title$mk_description$mk_author != *[[:cntrl:]]* ]] || fail 'Control characters are not supported.'
   [[ $mk_user =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*$ ]] || fail 'Invalid GitHub owner.'
   [[ $mk_repo =~ ^[a-zA-Z0-9_.-]+$ && $mk_repo != . && $mk_repo != .. ]] || fail 'Invalid GitHub repository name.'
 
-  case $mk_format in
-    y|Y|[Yy][Ee][Ss]) ;;
-    ''|n|N|[Nn][Oo])
-      mise --no-config exec yq@4.55.1 -- yq -i -I 4 "
-        del(.workflows[\".github/workflows/format.yml\"]) |
-        ([.workflows[][]] | unique) as \$refs |
-        .dependencies |= pick(\$refs)
-      " .github/workflows/actions.lock
-      git rm .github/workflows/format.yml
-      replace README.md -e '/^### Secrets for Optional GitHub Actions$/,/^## Contributing$/ { /^## Contributing$/!d; }'
-      ;;
-    *) fail 'Answer yes or no for automatic formatting.' ;;
-  esac
+  for answer in "$mk_format" "$mk_semantic"; do
+    case $answer in
+      ''|[Yy]|[Yy][Ee][Ss]|[Nn]|[Nn][Oo]) ;;
+      *) fail 'Answer yes or no for automatic formatting and versioning.' ;;
+    esac
+  done
+
+  if [[ $mk_format != [Yy]* ]]; then
+    remove_workflow format
+    replace README.md \
+      -e 's/^The version and format GitHub actions require /The version GitHub action requires /' \
+      -e 's/^Set these additional secrets to enable the actions:$/Set these additional secrets to enable the action:/'
+  fi
+  if [[ $mk_semantic != [Yy]* ]]; then
+    remove_workflow semantic-release
+    git rm .releaserc.json
+    replace README.md -e '/^#### Automatic$/,/^#### Manual$/ { /^#### Manual$/N; d; }'
+  fi
 
   replace README.md \
     -e '/^<!-- makenew:start -->[[:space:]]*$/,/^<!-- makenew:end -->[[:space:]]*$/c\

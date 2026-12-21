@@ -15,6 +15,7 @@ Bootstrap a new project in less than a minute.
 - Manage development tools and run tasks with [mise].
 - Spec-driven development with [OpenSpec].
 - Linting and code formatting with [Biome] and [Tombi].
+- Automated version management with [semantic-release][feature-semantic-release].
 - Continuous checks and tests with [GitHub Actions].
 - Consistent coding with [EditorConfig].
 - Start coding instantly with [GitHub Codespaces].
@@ -25,6 +26,7 @@ Bootstrap a new project in less than a minute.
 [GitHub Codespaces]: https://github.com/features/codespaces
 [OpenSpec]: https://github.com/Fission-AI/OpenSpec
 [Tombi]: https://tombi-toml.github.io/tombi/
+[feature-semantic-release]: https://semantic-release.gitbook.io/semantic-release/
 
 ### Bootstrapping a New Project
 
@@ -165,6 +167,30 @@ Use a `v`-prefixed [SemVer] tag such as `v1.2.3-rc.1` for a prerelease.
 
 [SemVer]: https://semver.org/
 
+#### Automatic
+
+Create the first release manually with a tag such as `v0.1.0`.
+New versions are released automatically with [semantic-release]
+as long as commits follow the [Angular Commit Message Conventions].
+
+[Angular Commit Message Conventions]: https://semantic-release.gitbook.io/semantic-release/#commit-message-format
+[semantic-release]: https://semantic-release.gitbook.io/semantic-release/
+
+#### Manual
+
+Publish a new version by triggering a [version workflow_dispatch on GitHub Actions].
+Set the `version` input to an explicit tag name or to `major`, `minor`, or `patch`.
+These increments use the highest stable `v`-prefixed SemVer tag on the selected branch.
+
+This may be done on the web or using the [GitHub CLI] with
+
+```
+$ gh workflow run version.yml --raw-field version=<version>
+```
+
+[GitHub CLI]: https://cli.github.com/
+[version workflow_dispatch on GitHub Actions]: https://github.com/makenew/project/actions?query=workflow%3Aversion
+
 ## GitHub Actions
 
 GitHub Actions dependencies are pinned in the [Actions lockfile].
@@ -173,8 +199,8 @@ GitHub Actions dependencies are pinned in the [Actions lockfile].
 
 ### Secrets for Optional GitHub Actions
 
-The format GitHub action requires a user with write access to the repository.
-Set these additional secrets to enable the action:
+The version and format GitHub actions require a user with write access to the repository.
+Set these additional secrets to enable the actions:
 
 - `GH_TOKEN`: A personal access token for the user.
 - `GIT_USER_NAME`: The name to set for Git commits.
