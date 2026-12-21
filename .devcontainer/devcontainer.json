@@ -1,0 +1,23 @@
+{
+  "name": "mise",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers-extra/features/mise:1": {}
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vsliveshare.vsliveshare",
+        "EditorConfig.EditorConfig",
+        "hverlin.mise-vscode",
+        "biomejs.biome",
+        "tombi-toml.tombi"
+      ]
+    }
+  },
+  "postCreateCommand": "mise trust && mise install",
+  "remoteUser": "vscode"
+}

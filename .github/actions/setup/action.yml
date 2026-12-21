@@ -1,0 +1,9 @@
+---
+name: Setup
+description: Install mise and all tools.
+
+runs:
+  using: composite
+  steps:
+    - name: Setup mise
+      uses: jdx/mise-action@v5
