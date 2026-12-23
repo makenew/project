@@ -1,7 +1,6 @@
 [tools]
 biome = "2"
 "github:Fission-AI/OpenSpec" = "2"
-tombi = "1"
 
 [tasks.build]
 description = "Build"
@@ -15,11 +14,10 @@ run = "true"
 description = "Check"
 run = [
   "biome ci --error-on-warnings",
-  "tombi lint",
-  "tombi format --check",
+  "mise fmt --check",
   "openspec validate --all --strict",
 ]
 
 [tasks.format]
 description = "Format"
-run = ["biome check --write", "tombi format"]
+run = ["biome check --write", "mise fmt"]

@@ -13,8 +13,7 @@
         "ms-vsliveshare.vsliveshare",
         "EditorConfig.EditorConfig",
         "hverlin.mise-vscode",
-        "biomejs.biome",
-        "tombi-toml.tombi"
+        "biomejs.biome"
       ]
     }
   },
