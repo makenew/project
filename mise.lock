@@ -50,48 +50,48 @@ url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/923685201"
 provenance = "github-attestations"
 
 [[tools."github:Fission-AI/OpenSpec"]]
-version = "2.4.1"
+version = "2.4.2"
 backend = "github:Fission-AI/OpenSpec"
 specifiers = ["2"]
 
 [tools."github:Fission-AI/OpenSpec"."platforms.linux-arm64"]
-checksum = "sha256:a1a46c75e9eb611b405b4479a0dad0ec2d44cf0d25cbc8a490b0e98d9155f52e"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812331"
+checksum = "sha256:8d04d0023eff65b2b32990877161db9156c5767bd1ca12c0b616a87625c42ea1"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356749"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.linux-arm64-musl"]
-checksum = "sha256:71586c24b89b6502bab4e10f7c52f10eb445ffcd2032229d0cdc4209b0cba7c7"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812333"
+checksum = "sha256:167267686f1a2009bae47c9be2ad10e7ae3fd9e58917b0da8ce08ec3846448cb"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356734"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.linux-x64"]
-checksum = "sha256:2eda46e7945b2cd046012e51077884f9f70d769ffc11caba5b29b408c2e2a1c0"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812426"
+checksum = "sha256:4443afb24a83aa30750f7ea4c3baff4c9bf0873babc6f4548560003cd776e875"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356907"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.linux-x64-musl"]
-checksum = "sha256:e1202c549949d99e26cdfd9034b778e12963ae32126cab0fc0b186a5f13d4d2e"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812335"
+checksum = "sha256:57cb9442211f27de112efe2396537b6de536b62faa1c222884859e6d0724c481"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356733"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.macos-arm64"]
-checksum = "sha256:ffece205ac9ae9b7acdfc395b55801a6565257cfb789f28457f20169feb7948d"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812336"
+checksum = "sha256:a846f898656ca36d2fd8d36c95b4b987b5eb080407d5ff4216690f90197a93f9"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356731"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.macos-x64"]
-checksum = "sha256:55bd2b121d05d0702cd9d29d5b0c46ba4ff4103931ecc95ee3528480dac781f4"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812332"
+checksum = "sha256:31daaec3656337c319bc167417bc24af266daaa108a74ad3433708a174f1cb27"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356738"
 provenance = "github-attestations"
 
 [tools."github:Fission-AI/OpenSpec"."platforms.windows-x64"]
-checksum = "sha256:57861d332a7450ec2321e54520563939765b81aed66b7c34067335d3dd23d0d7"
-url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.1/openspec-windows-x64.zip"
-url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/871812450"
+checksum = "sha256:1d103610eb040b2223a57a7fbec0bb04256805415db4f7844aad84fff17e4f79"
+url = "https://github.com/Fission-AI/OpenSpec/releases/download/v2.4.2/openspec-windows-x64.zip"
+url_api = "https://api.github.com/repos/Fission-AI/OpenSpec/releases/assets/917356934"
 provenance = "github-attestations"
