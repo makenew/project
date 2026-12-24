@@ -1,5 +1,5 @@
 [tools]
-biome = "2"
+biome = { version = "2", postinstall = "biome migrate --write" }
 "github:Fission-AI/OpenSpec" = "2"
 
 [tasks.build]
