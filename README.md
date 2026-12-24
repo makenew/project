@@ -49,20 +49,15 @@ You will need [mise].
 1. Run
 
    ```text
+   $ mise trust
    $ ./makenew.sh
    ```
 
-   This will replace the boilerplate, delete itself,
+   This will install the development dependencies,
+   optionally configure [OpenSpec] skills,
+   replace the boilerplate, delete itself,
    remove the git remote, remove upstream tags,
    and stage changes for commit.
-
-1. Install the development dependencies and configure [OpenSpec] with
-
-   ```text
-   $ mise trust
-   $ mise install
-   $ openspec init
-   ```
 
 1. Review, commit, and push the changes to GitHub with
 

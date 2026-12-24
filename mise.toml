@@ -1,6 +1,13 @@
 [tools]
-biome = "2"
+biome = { version = "2", postinstall = "biome migrate --write" }
 "github:Fission-AI/OpenSpec" = "2"
+
+[hooks]
+postinstall = """
+if [ -f .agents/skills/.openspec-target ]; then
+  openspec update && biome check --write .agents/skills/openspec*
+fi
+"""
 
 [tasks.build]
 description = "Build"

@@ -34,8 +34,7 @@ stage_env () {
   git remote rm origin
   git rm makenew.sh .gitattributes
   echo 'Staging changes.'
-  git add --update
-  echo 'Follow the README quickstart, then run openspec init to choose your agent.'
+  git add --all
   echo 'Review the changes with git diff --cached.'
 }
 
@@ -68,18 +67,24 @@ makenew () {
   read -r -p '> GitHub repository name (my-project): ' mk_repo
   read -r -p '> Enable automatic formatting on pull requests? [y/N] ' mk_format
   read -r -p '> Enable automatic versioning with semantic-release? [y/N] ' mk_semantic
+  read -r -p '> Configure OpenSpec skills? [y/N] ' mk_skills
 
   [[ -n $mk_title && -n $mk_description && -n $mk_author ]] || fail 'Title, description, and author are required.'
   [[ $mk_title$mk_description$mk_author != *[[:cntrl:]]* ]] || fail 'Control characters are not supported.'
   [[ $mk_user =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*$ ]] || fail 'Invalid GitHub owner.'
   [[ $mk_repo =~ ^[a-zA-Z0-9_.-]+$ && $mk_repo != . && $mk_repo != .. ]] || fail 'Invalid GitHub repository name.'
 
-  for answer in "$mk_format" "$mk_semantic"; do
+  for answer in "$mk_format" "$mk_semantic" "$mk_skills"; do
     case $answer in
       ''|[Yy]|[Yy][Ee][Ss]|[Nn]|[Nn][Oo]) ;;
-      *) fail 'Answer yes or no for automatic formatting and versioning.' ;;
+      *) fail 'Answer yes or no for each optional feature.' ;;
     esac
   done
+
+  mise install
+  if [[ $mk_skills == [Yy]* ]]; then
+    mise exec -- openspec init --scope project
+  fi
 
   if [[ $mk_format != [Yy]* ]]; then
     remove_workflow format
@@ -106,5 +111,6 @@ TODO
 
 check_env
 makenew
+mise run format
 stage_env
 exit
